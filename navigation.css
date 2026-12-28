@@ -54,6 +54,12 @@ html { scroll-padding-top: calc(var(--homepage-header-height, 73px) + 20px); }
   .menu-enabled .homepage-navigation.is-open { display: flex; }
 }
 
+@media (max-width: 374px) {
+  .homepage-header-inner { width: calc(100% - 24px); }
+  .homepage-navigation { gap: 8px; }
+  .homepage-navigation a { font-size: 12px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto !important; }
   .homepage-header a { transition: none; }

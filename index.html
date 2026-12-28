@@ -95,6 +95,20 @@
         object-fit: contain;
     }
 
+    .manuscript .pub-title { text-wrap: balance; }
+    .manuscript .publication-visuals {
+        width: 600px;
+        --image-row-min-height: 0;
+        --image-row-max-height: none;
+    }
+
+    .manuscript .dive2sky-visuals {
+        width: 100%;
+        max-width: 100%;
+        /* Match the two image heights using their native aspect ratios. */
+        --visual-columns: minmax(0, 4.63478fr) minmax(0, 3.88991fr);
+    }
+
     /* 列表样式 */
     ul.custom-list { list-style-type: disc; padding-left: 20px; margin-top: 5px; }
     ul.custom-list li { margin-bottom: 8px; }
@@ -104,6 +118,9 @@
     .pub-title { font-size: 1.1em; font-weight: bold; color: #000; overflow-wrap: anywhere; }
     .project-heading { display:flex; justify-content:space-between; align-items:baseline; gap: 16px; }
     .contact-line { display: inline-block; margin: 0 15px; font-family: "Roboto", sans-serif; overflow-wrap: anywhere; }
+    #service p { margin: 8px 0 0; line-height: 1.9; text-wrap: balance; }
+    #service .paper-link { white-space: nowrap; color: #356ba9; }
+    #service .paper-link:hover { text-decoration: underline; }
     .timeline { position: relative; margin-top: 18px; }
     .timeline::before {
         content: "";
@@ -304,6 +321,7 @@
     <button class="homepage-menu-toggle" type="button" aria-expanded="false" aria-controls="homepage-navigation" hidden>Menu</button>
     <nav class="homepage-navigation" id="homepage-navigation" aria-label="Main navigation">
       <a href="#publications">Publications</a>
+      <a href="#service">Service</a>
       <a href="#projects">Projects</a>
       <a href="#timeline">Timeline</a>
       <a href="interests.html">Moments <span aria-hidden="true">↗</span></a>
@@ -368,6 +386,38 @@
 
       <div class="w3-white w3-container w3-padding-32" id="publications">
           <h2>Publications</h2>
+
+        <div class="pub-item manuscript">
+            <div class="pub-title">From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation</div>
+            <div>
+              <strong>Rui&nbsp;Jin*</strong>, Weixiang&nbsp;Guo*, Haotian&nbsp;Jin, Xinhang&nbsp;Xu, Ruiyang&nbsp;Liu, Haoran&nbsp;Zhao, Yi&nbsp;Wang, Weiqi&nbsp;Gai, Kun&nbsp;Cao, Lihua&nbsp;Xie
+            </div>
+            <div>
+                <a class="paper-link" href="pdf/SG-VLA.pdf">pdf</a> |
+                <a class="paper-link" href="https://arxiv.org/abs/2609.39670v1">arXiv (early version)</a>
+            </div>
+            <a class="img-box publication-visuals" href="images/icra2027/vla_fig1.jpg" aria-label="View the full-size scene-scale aerial manipulation figure">
+                <img src="images/icra2027/vla_fig1.jpg" alt="An aerial manipulator picks up a water bottle in the laboratory and flies down the corridor to water a plant." width="2195" height="997">
+            </a>
+        </div>
+
+        <div class="pub-item manuscript">
+            <div class="pub-title">Dive2Sky: Onboard Closure for Agent-Operated Aerial Manipulation</div>
+            <div>
+              <strong>Rui&nbsp;Jin</strong>, Haoran&nbsp;Zhao, Zekun&nbsp;Yang, Zetong&nbsp;Huang, Lihua&nbsp;Xie
+            </div>
+            <div>
+                <a class="paper-link" href="pdf/Dive2Sky.pdf">pdf</a>
+            </div>
+            <div class="img-box publication-visuals dive2sky-visuals">
+                <a href="images/dive2sky_overview.png">
+                    <img src="images/dive2sky_overview.png" alt="Dive2Sky system overview showing the Skydive ground station, onboard skills, flight stack and aerial manipulator." width="2132" height="460">
+                </a>
+                <a href="images/dive2sky_operator.png">
+                    <img src="images/dive2sky_operator.png" alt="AM-Bench cabinet pick-and-place panel showing the nose and wrist cameras and the results of recent commands." width="1272" height="327">
+                </a>
+            </div>
+        </div>
 
         <div class="pub-item">
             <div class="pub-title">Whole-Body Aerial Grasping and Lifting via Partial Visual Observations</div>
@@ -549,6 +599,20 @@
           </ul>
           <a id="figure-corrections" class="paper-link" href="corrections.html" aria-label="Figure corrections for QuadHand and Tethered UAV">Figure corrections</a>
       </div>
+
+      <section class="w3-white w3-container w3-padding-32" id="service" aria-labelledby="service-title">
+        <h2 id="service-title">Academic Service</h2>
+        <p>
+          <strong>Reviewer for</strong>
+          <a class="paper-link" href="https://www.ieee-ras.org/publications/t-ro/" title="IEEE Transactions on Robotics">IEEE T-RO</a>,
+          <a class="paper-link" href="https://signalprocessingsociety.org/publications-resources/ieee-transactions-image-processing" title="IEEE Transactions on Image Processing">IEEE TIP</a>,
+          <a class="paper-link" href="https://ieee-cas.org/publication/tcsvt" title="IEEE Transactions on Circuits and Systems for Video Technology">IEEE TCSVT</a>,
+          <a class="paper-link" href="https://www.grss-ieee.org/publications/transactions-on-geoscience-remote-sensing/" title="IEEE Transactions on Geoscience and Remote Sensing">IEEE TGRS</a>,
+          <a class="paper-link" href="https://www.ieee-ras.org/publications/ra-l/" title="IEEE Robotics and Automation Letters">IEEE RA-L</a>,
+          <a class="paper-link" href="https://www.ieee-ras.org/conferences-workshops/fully-sponsored/icra/" title="IEEE International Conference on Robotics and Automation">ICRA</a>,
+          and&nbsp;<a class="paper-link" href="https://www.ieee-ras.org/conferences-workshops/financially-co-sponsored/iros/" title="IEEE/RSJ International Conference on Intelligent Robots and Systems">IROS</a>.
+        </p>
+      </section>
 
       <div class="w3-white w3-container w3-padding-32" id="projects">
           <h2>Projects</h2>
